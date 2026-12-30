@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURELIA-Q PRIME OS — Sovereign Wealth, Bio-Health & Quantum Security</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#E9C46A;--gold2:#F4D47C;--bg:#070B14;--card:#0E1424;--card2:#131B2E;--muted:#9AA3B8;--green:#2ED573;--blue:#3B82F6;--purple:#8B5CF6}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.container{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,11,20,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px}
+.logo-mark{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#FFE9A8,#E9C46A 45%,#8A6D1B);display:grid;place-items:center;color:#111;font-size:18px;box-shadow:0 0 24px rgba(233,196,106,.5)}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted);font-weight:700}
+.nav-links{display:flex;gap:28px;font-size:14px;color:#CBD5E1}
+@media(max-width:820px){.nav-links{display:none}}
+.btn-gold{background:linear-gradient(135deg,#F4D47C,#D4A017);color:#111;padding:11px 18px;border-radius:999px;font-weight:800;font-size:14px;border:none;cursor:pointer;box-shadow:0 8px 24px rgba(212,160,23,.35)}
+.btn-ghost{border:1px solid rgba(255,255,255,.2);padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;background:transparent;color:#fff;cursor:pointer}
+
+/* HERO */
+.hero{padding:138px 0 40px;position:relative;background:radial-gradient(900px 500px at 50% -10%,rgba(233,196,106,.22),transparent 60%),radial-gradient(700px 400px at 90% 20%,rgba(59,130,246,.18),transparent 60%)}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(233,196,106,.35);background:rgba(233,196,106,.08);color:var(--gold);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(42px,7vw,76px);line-height:.95;margin:22px 0 14px;letter-spacing:-1px}
+.hero h1 span{color:var(--gold);font-style:italic}
+.hero p.sub{color:#CBD5E1;font-size:clamp(16px,2.5vw,20px);line-height:1.6;max-width:720px}
+.hero p.sub b{color:#fff}
+.status{margin:22px 0;display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:flex;gap:8px;align-items:center;background:#0F172A;border:1px solid rgba(255,255,255,.1);padding:9px 13px;border-radius:999px;font-size:13px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(46,213,115,.18)}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.trust{margin-top:22px;color:var(--muted);font-size:13px}
+.trust b{color:#fff}
+
+/* GRID */
+.section{padding:38px 0 20px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,#121A2E,#0C1220);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:22px}
+.card h3{font-size:18px;margin-bottom:4px}
+.card p{color:var(--muted);font-size:14px;line-height:1.6}
+.badge{display:inline-block;font-size:11px;letter-spacing:1.5px;font-weight:800;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.balance{font-size:clamp(32px,5vw,44px);font-weight:900;letter-spacing:-1px;margin:8px 0 2px}
+.balance small{font-size:16px;color:var(--muted);font-weight:600}
+.live{color:var(--green);font-size:13px;font-weight:700}
+.bar-row{margin-top:18px}
+.bar-top{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:8px}
+.bar-top span:last-child{color:#fff}
+.bar-top small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.track{height:10px;background:#1E293B;border-radius:999px;overflow:hidden}
+.fill{height:100%;border-radius:999px}
+.f1{background:linear-gradient(90deg,#F4D47C,#D4A017);width:45%}
+.f2{background:linear-gradient(90deg,#3B82F6,#60A5FA);width:35%}
+.f3{background:linear-gradient(90deg,#8B5CF6,#A78BFA);width:20%}
+.amount{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#0F172A;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
+.stat b{font-size:22px;display:block}
+.stat span{color:var(--muted);font-size:12px}
+
+/* FEATURES */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+@media(max-width:900px){.features{grid-template-columns:1fr}}
+.feature{background:#0F172A;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:20px}
+.feature .icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+.i1{background:rgba(233,196,106,.15)} .i2{background:rgba(46,213,115,.15)} .i3{background:rgba(139,92,246,.15)}
+.feature h4{font-size:16px;margin-bottom:6px}
+.feature p{color:var(--muted);font-size:13.5px;line-height:1.6}
+.feature ul{list-style:none;margin-top:12px;color:#E2E8F0;font-size:13px;line-height:2}
+.feature ul li:before{content:"✓ ";color:var(--gold);font-weight:900}
+
+/* FORM */
+.form-card{background:linear-gradient(135deg,#1A2410,#0F172A);border:1px solid rgba(233,196,106,.25)}
+input,select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#0B1120;color:#fff;outline:none;margin-top:10px;font-size:14px}
+input:focus{border-color:var(--gold)}
+footer{padding:30px 0 40px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid rgba(255,255,255,.07);margin-top:30px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo"><div class="logo-mark">◉</div><div>AURELIA-Q<small>PRIME OS</small></div></div>
+    <div class="nav-links"><a href="#treasury">Treasury</a><a href="#wealth">Wealth</a><a href="#health">Bio-Health</a><a href="#quantum">Quantum</a></div>
+    <button class="btn-gold" onclick="document.getElementById('access').scrollIntoView({behavior:'smooth'})">Request Sovereign Access →</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">✦ Sovereign Operating System • Est. 2026</div>
+    <h1>Sovereign Wealth,<br><span>Bio-Health &</span><br>Quantum Security</h1>
+    <p class="sub">One <b>sovereign infrastructure</b> for your wealth, your health, and your digital identity. Post-quantum protected, AI-hedged, and built for nations, families & founders.</p>
+    <div class="status">
+      <div class="pill"><span class="dot"></span> All Quantum Nodes Operational</div>
+      <div class="pill">⚡ 99.99% Uptime</div>
+      <div class="pill">🛡️ Post-Quantum Certified</div>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="document.getElementById('access').scrollIntoView({behavior:'smooth'})">Request Sovereign Access →</button>
+      <button class="btn-ghost" onclick="document.getElementById('treasury').scrollIntoView({behavior:'smooth'})">View Live Treasury ↓</button>
+    </div>
+    <div class="trust">Trusted by <b>12,400+ Sovereign Members</b> • <b>$2.4B+</b> Assets Protected • <b>40+</b> Countries</div>
+  </div>
+</section>
+
+<section class="section" id="treasury">
+  <div class="container grid">
+    <div class="card">
+      <span class="badge">● Live Sovereign Treasury</span>
+      <h3>Sovereign Treasury Balance</h3>
+      <p>Total audited balance across liquidity, equities & escrow.</p>
+      <div class="balance">$48,920,450<small>.00</small></div>
+      <div class="live">▲ +2.4% Today • Live Sync • Audited</div>
+
+      <div class="bar-row">
+        <div class="bar-top"><div>🟡 Global Sovereign Liquidity & Treasury<small>T-Bills, Gold, Stable Reserves</small></div><span>45%</span></div>
+        <div class="track"><div class="fill f1"></div></div>
+        <div class="amount">$22,014,202.50 • Low Risk • Instant Liquidity</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><div>🔵 AI-Hedged Global Equities & Derivatives<small>S&P, Nasdaq, AI Rebalancing</small></div><span>35%</span></div>
+        <div class="track"><div class="fill f2"></div></div>
+        <div class="amount">$17,122,157.50 • Medium Risk • AI Hedged</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><div>🟣 Automated Business Escrow & Hard Assets<small>Real Estate, Escrow, Business Assets</small></div><span>20%</span></div>
+        <div class="track"><div class="fill f3"></div></div>
+        <div class="amount">$9,784,090.00 • Secured • Escrow Protected</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>$2.4B+</b><span>Assets Under Protection</span></div>
+        <div class="stat"><b>18.7% APY</b><span>Avg. Treasury Yield</span></div>
+        <div class="stat"><b>0 Breaches</b><span>Since Launch</span></div>
+        <div class="stat"><b>24/7</b><span>AI Monitoring</span></div>
+      </div>
+    </div>
+
+    <div class="card form-card" id="access">
+      <span class="badge">🔒 Private Access</span>
+      <h3>Request Sovereign Access</h3>
+      <p>Application is reviewed in 24 hours. Only 500 seats per quarter.</p>
+      <input type="text" placeholder="Full Name *" id="name">
+      <input type="email" placeholder="Email Address *" id="email">
+      <input type="text" placeholder="Country / Region">
+      <select><option>Select Membership Tier</option><option>Sovereign Individual — $2,500 / yr</option><option>Family Office — $9,900 / yr</option><option>Nation / Institution — Custom</option></select>
+      <button class="btn-gold" style="width:100%;margin-top:14px;padding:14px" onclick="submitForm()">Submit Application →</button>
+      <p style="text-align:center;margin-top:12px;font-size:12px">🔒 256-bit Post-Quantum Encryption • No data is sold</p>
+      <p id="msg" style="text-align:center;color:#2ED573;font-weight:700;margin-top:10px"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="wealth">
+  <div class="container">
+    <span class="badge">Three Pillars of Sovereignty</span>
+    <h2 style="font-size:32px;line-height:1.1">One OS. Total Sovereignty.</h2>
+    <div class="features">
+      <div class="feature"><div class="icon i1">💰</div><h4>Sovereign Wealth</h4><p>AI-hedged treasury, escrow and global portfolio automation.</p><ul><li>AI Portfolio Rebalancing</li><li>Automated Escrow</li><li>Gold + T-Bill Reserves</li><li>Real-time Audit Trail</li></ul></div>
+      <div class="feature" id="health"><div class="icon i2">❤️</div><h4>Bio-Health Vault</h4><p>Your DNA, medical records & longevity data — owned by you.</p><ul><li>Encrypted Health DNA Vault</li><li>AI Longevity Score</li><li>Doctor Access Control</li><li>Emergency Health Card</li></ul></div>
+      <div class="feature" id="quantum"><div class="icon i3">🛡️</div><h4>Quantum Security</h4><p>Post-quantum cryptography that even quantum computers can't break.</p><ul><li>Post-Quantum Encryption</li><li>Quantum Key Distribution</li><li>Zero-Trust Identity</li><li>Biometric Sovereign ID</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container card" style="text-align:center;padding:32px 22px">
+    <h2 style="font-size:28px">Ready to become sovereign?</h2>
+    <p style="margin:10px auto 18px;max-width:600px">Join the next 500 sovereign members. Your wealth, health and identity — protected for the next 100 years.</p>
+    <button class="btn-gold" onclick="document.getElementById('access').scrollIntoView({behavior:'smooth'})">Request Sovereign Access →</button>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 AURELIA-Q Sovereign Systems. Post-Quantum Certified.<br>Privacy • Terms • Sovereign Charter</div>
+</footer>
+
+<script>
+function submitForm(){
+  var n=document.getElementById('name').value;
+  var e=document.getElementById('email').value;
+  if(!n||!e){document.getElementById('msg').innerText='Please enter name & email.';return;}
+  document.getElementById('msg').innerText='✓ Application Received. Our Sovereign Team will contact you in 24h.';
+}
+</script>
+</body>
+</html># Aurelia-prime-os
